@@ -17,7 +17,7 @@ classifiers = [
   "Topic :: Text Processing :: Linguistic",
   "Intended Audience :: Developers",
 ]
-dependencies = ["mcp>=2.4,<3", "misquote>=0.2.1", "numcheck>=0.1.2", "factdiff>=0.1.0", "datecheck>=0.1.0"]
+dependencies = ["mcp>=2.4,<3", "misquote>=0.2.1", "numcheck>=0.1.2", "factdiff>=0.1.0", "datecheck>=0.1.0", "certifi"]
 
 [project.urls]
 Homepage = "https://github.com/Paulneumanndev/factcheck-mcp"

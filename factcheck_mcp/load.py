@@ -4,10 +4,13 @@ from __future__ import annotations
 import ipaddress
 import re
 import socket
+import ssl
 import urllib.request
 from html import unescape
 from pathlib import Path
 from urllib.parse import urlsplit
+
+import certifi
 
 from . import __version__
 
@@ -49,7 +52,8 @@ def from_url(url: str) -> str:
     _public(url)
     req = urllib.request.Request(url, headers={
         "User-Agent": f"factcheck-mcp/{__version__} (+https://github.com/Paulneumanndev/factcheck-mcp)"})
-    with urllib.request.build_opener(_Redirects).open(req, timeout=TIMEOUT) as r:
+    tls = urllib.request.HTTPSHandler(context=ssl.create_default_context(cafile=certifi.where()))
+    with urllib.request.build_opener(_Redirects, tls).open(req, timeout=TIMEOUT) as r:
         kind = r.headers.get_content_type()
         if not (kind.startswith("text/") or kind in ("application/xhtml+xml", "application/json", "application/xml")):
             raise ValueError(f"cannot read {kind} as text: {url}")
