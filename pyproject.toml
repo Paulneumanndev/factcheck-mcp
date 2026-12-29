@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "factcheck-mcp"
+version = "0.1.0"
+description = "MCP server that lets AI assistants check quotes, speakers, figures, dates and links against the sources before they answer. Deterministic, no API key."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Paul Neumann" }]
+keywords = ["mcp", "model-context-protocol", "fact-checking", "llm", "hallucination", "grounding", "claude", "quotes", "journalism", "agents"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Text Processing :: Linguistic",
+  "Intended Audience :: Developers",
+]
+dependencies = ["mcp>=2.4,<3", "misquote>=0.2.1", "numcheck>=0.1.2", "factdiff>=0.1.0", "datecheck>=0.1.0"]
+
+[project.urls]
+Homepage = "https://github.com/Paulneumanndev/factcheck-mcp"
+Source = "https://github.com/Paulneumanndev/factcheck-mcp"
+Issues = "https://github.com/Paulneumanndev/factcheck-mcp/issues"
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+factcheck-mcp = "factcheck_mcp.server:main"
+
+[tool.setuptools]
+packages = ["factcheck_mcp"]
