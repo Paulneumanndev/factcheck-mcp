@@ -31,6 +31,12 @@ claude mcp add factcheck -- uvx factcheck-mcp
 
 Then ask, for example: *"Summarise this press release with two quotes, and run check_text on your summary before you show it to me."*
 
+## Try it on Glama
+
+[![factcheck-mcp on Glama](https://glama.ai/mcp/servers/Paulneumanndev/factcheck-mcp/badges/score.svg)](https://glama.ai/mcp/servers/Paulneumanndev/factcheck-mcp)
+
+On its [Glama page](https://glama.ai/mcp/servers/Paulneumanndev/factcheck-mcp) you can browse the tools, see the quality score, and test the server online with the [MCP Inspector](https://glama.ai/mcp/inspector) before you install it.
+
 ## Example
 
 A transcript says:
